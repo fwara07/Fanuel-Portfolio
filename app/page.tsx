@@ -1,530 +1,623 @@
-const skills = {
-  "Languages & Frameworks": [
-    "TypeScript",
-    "JavaScript",
-    "React",
-    "Next.js",
-    "Node.js",
-    "C# / .NET",
-    "SQL Server",
-    "PostgreSQL",
-    "Python",
-    "TailwindCSS",
-  ],
-  "Web3 & Blockchain": [
-    "Solana wallet adapters",
-    "Candy Machine v3",
-    "Basic Rust (SPL / Anchor)",
-    "Basic Solidity (contract interaction)",
-  ],
-  "Tools & Platforms": [
-    "Git",
-    "Docker",
-    "Linux",
-    "Vercel",
-    "Netlify",
-    "Railway",
-    "REST APIs",
-    "Prisma",
-    "Authentication & Webhooks",
-    "LLM / AI integration",
-  ],
+const stats = [
+  { value: "10,000+", label: "users on FacelessVidz, built solo" },
+  { value: "$19K+", label: "ARR three months after launch" },
+  { value: "3,000+", label: "daily actives on a Web3 game I helped found" },
+  { value: "20+", label: "apps shipped for clients and myself" },
+];
+
+const experiences = [
+  {
+    company: "FacelessVidz",
+    role: "Founder & Full-Stack Developer",
+    period: "Feb 2026 – Present",
+    location: "Montreal, QC",
+    bullets: [
+      "Built and launched FacelessVidz.com, a SaaS for automated viral short-form video. Grew it to 10,000+ users and thousands of weekly active visitors, all product-led.",
+      "Took MRR from $36 in February to $1,534 by late April. About 43x in under three months.",
+      "Designed the whole architecture: Next.js, TypeScript, Node.js, and Supabase, plus AI pipelines for scripts, content ideation, and automated video production.",
+      "Built the unglamorous parts too: Stripe subscriptions, tiers, webhooks, auth, session management, and internal analytics.",
+      "Owned the entire lifecycle, from idea to UX to architecture to deployment.",
+    ],
+  },
+  {
+    company: "Avivar Inc",
+    role: "Software Developer & Consultant",
+    period: "Feb 2025 – Present",
+    location: "Montreal, QC",
+    bullets: [
+      "Lead developer on DrivingCourses.com, a nationwide driving school directory. Next.js and .NET 8/9 on AWS, server-rendered so search engines actually like it.",
+      "Built a multi-tenant driving school platform that ships as a website, a mobile app, and a desktop app from one React + Vite codebase, using TanStack, Capacitor, and Electron.",
+      "Wrote AI-assisted crawling and extraction pipelines on the Google Places API. Ingested 2,000+ driving schools with full structured data and cut manual entry by about 80%.",
+      "Built the data models, geolocation search, and AWS image processing workflows behind tens of thousands of records.",
+      "Also shipped an internal enterprise system for scheduling, reporting, and multi-location operations in .NET and SQL Server.",
+    ],
+  },
+  {
+    company: "Eighties (Web3 Gaming)",
+    role: "Founding Full-Stack Developer",
+    period: "Jun 2022 – Sep 2022",
+    location: "Remote",
+    bullets: [
+      "Joined the founding team and built the core on-chain game systems and real-time UI. The platform hit 3,000+ daily active users within four months.",
+      "Implemented Solana wallet integrations, transaction handling, and the entire Next.js/TypeScript frontend.",
+    ],
+  },
+  {
+    company: "Pool Party (Web3)",
+    role: "Frontend Developer",
+    period: "Apr 2023 – Jan 2024",
+    location: "Remote",
+    bullets: [
+      "Built NFT minting, staking, and token-holder dashboards with Next.js, TypeScript, TailwindCSS, and wallet adapters.",
+      "Shipped real-time community dashboards that cleaned up the platform's core flows.",
+    ],
+  },
+  {
+    company: "Freelance",
+    role: "Full-Stack Developer",
+    period: "Jan 2020 – Present",
+    location: "Montreal, QC",
+    bullets: [
+      "Delivered 20+ production apps for startups and small businesses across SaaS, AI, and the web.",
+      "The specialty: rough idea in, working MVP out, fast. Then I stick around for deployment and maintenance.",
+    ],
+  },
+];
+
+const featuredProject = {
+  title: "FacelessVidz",
+  year: "2026",
+  role: "Founder & Full-Stack Developer",
+  metrics: ["10,000+ users", "$19K+ ARR", "43x revenue growth in 3 months"],
+  description:
+    "An AI SaaS that turns out viral short-form videos automatically. Script generation, content ideation, and video production all run as pipelines I built. Stripe handles the subscriptions. Growth loops handle the users. I handle everything else.",
+  stack: ["Next.js", "TypeScript", "Node.js", "Supabase", "Stripe", "OpenAI"],
+  link: "https://facelessvidz.com",
 };
 
-const mainProjects = [
+const projects = [
+  {
+    title: "Multi-Tenant Driving School Platform",
+    year: "2025",
+    role: "Software Developer · Avivar Inc",
+    description:
+      "One React + Vite codebase, three products: a website, a mobile app via Capacitor, and a desktop app via Electron. Multi-tenant underneath, so one platform serves many driving schools.",
+    stack: ["React", "Vite", "TanStack", "Capacitor", "Electron"],
+    link: null,
+  },
   {
     title: "DrivingCourses.com",
     year: "2025",
-    stack: ["Next.js", ".NET", "SQL Server", "SSR", "AI Crawling"],
-    description:
-      "Nationwide driving school directory with SEO-optimized SSR pages, geolocation search, and AI-assisted data extraction pipelines.",
     role: "Lead Engineer · Avivar Inc",
-    link: "https://drivingcourses.com",
+    description:
+      "A nationwide driving school directory. Server-rendered pages built for SEO, geolocation search, and AI-assisted data ingestion that loaded 2,000+ schools with about 80% less manual entry.",
+    stack: ["Next.js", ".NET 8/9", "SQL Server", "AWS"],
+    link: null,
   },
   {
-    title: "BudgetReveal — AI-Enhanced Personal Budgeting App",
+    title: "BudgetReveal",
     year: "2025",
-    stack: ["Next.js", "TypeScript", "Node.js"],
+    role: "Creator & Full-Stack Developer",
     description:
-      "An intelligent budgeting platform that lets users upload bank statements and receive categorized spending insights. Features include swipe-based classification, recurring-payment detection, automated summaries, and real-time budget projections. Built a mobile-first UI and optimized parsing flows for large CSV/PDF files.",
-    role: "Creator / Full-Stack Developer",
+      "Upload a bank statement, get your spending categorized and explained. Recurring-payment detection, automated summaries, and live budget projections in a mobile-first UI that handles big CSV and PDF files without choking.",
+    stack: ["Next.js", "TypeScript", "Node.js"],
     link: "https://budgetreveal.app",
   },
   {
-    title: "BuzzDoc — AI Document Analysis",
-    year: "2021",
-    stack: ["Next.js", "Early OpenAI APIs"],
+    title: "Eighties · justcoinflip.xyz",
+    year: "2022",
+    role: "Founding Full-Stack Developer",
     description:
-      "AI-powered app that analyzes uploaded documents and returns structured insights. Built and demoed before ChatGPT existed.",
-    role: "Founder / Developer",
-    link: "https://buzzdoc.vercel.app",
+      "An on-chain game platform that hit 3,000+ daily active users in four months. I built the UI, wallet flows, and core game logic, plus HILO, an on-chain prediction card game.",
+    stack: ["Next.js", "TypeScript", "Solana"],
+    link: "https://www.justcoinflip.xyz",
   },
   {
     title: "Pool Party DApp",
     year: "2023",
-    stack: ["Next.js", "TypeScript", "Solana", "Candy Machine v3"],
-    description:
-      "Web3 savings and NFT platform DApp with minting UI, staking, airdrops, and real-time dashboards for 500+ active users.",
     role: "Frontend Developer",
+    description:
+      "A Web3 savings and NFT platform: minting UI, staking, airdrops, and real-time dashboards for 500+ active users.",
+    stack: ["Next.js", "TypeScript", "Solana", "Candy Machine v3"],
     link: "https://joinpoolparty.io",
   },
   {
-    title: "Eighties / justcoinflip.xyz",
-    year: "2022",
-    stack: ["Next.js", "Solana integrations"],
+    title: "BuzzDoc",
+    year: "2021",
+    role: "Founder & Developer",
     description:
-      "On-chain game platform that reached 3,000+ daily active users in four months. Built UI, wallet flows, and core game logic.",
-    role: "Founding Full-Stack Developer",
-    link: "https://www.justcoinflip.xyz",
-  },
-  {
-    title: "Enterprise Management Platform",
-    year: "2025",
-    stack: [".NET", "SQL Server"],
-    description:
-      "Internal platform for scheduling, reporting, and multi-location business operations for Avivar’s clients.",
-    role: "Software Developer / Consultant",
-    link: "#",
+      "AI document analysis, built and demoed before ChatGPT existed. Upload a document, get structured insights back. Presented it at school as an applied AI system.",
+    stack: ["Next.js", "Early OpenAI APIs"],
+    link: "https://buzzdoc.vercel.app",
   },
 ];
 
 const otherProjects = [
   {
     title: "Merged Casino",
-    slug: "mergedcasino",
     link: "https://mergedcasino.vercel.app",
-    stack: ["Next.js", "Web3"],
-    description:
-      "Experimental casino-style interface integrating multiple game modules.",
+    description: "Casino-style interface experiment with multiple game modules.",
   },
   {
     title: "FX Replay",
-    slug: "fxreplay",
     link: "https://fxreplay.vercel.app",
-    stack: ["Next.js", "Charts"],
-    description:
-      "Backtesting Application for replaying market data and testing strategies.",
+    description: "Replay market data and test trading strategies against it.",
   },
   {
     title: "Solpop",
-    slug: "solpop",
     link: "https://solpop.vercel.app",
-    stack: ["Next.js", "Web3"],
-    description:
-      "Interactive Solana-based mini-game where players pop balloons for a chance to win jackpot rewards.",
-  },
-  {
-    title: "Spanish Finals Quiz",
-    slug: "spanish-finals",
-    link: "https://spanish-finals.vercel.app",
-    stack: ["Next.js"],
-    description: "Practice quiz app built to study for Spanish exams.",
+    description: "Pop balloons on Solana for a shot at a jackpot.",
   },
   {
     title: "PoolParty Mint UI",
-    slug: "poolparty",
     link: "https://poolparty-pied.vercel.app",
-    stack: ["Next.js", "Solana"],
-    description: "DApp surface for Pool Party with bug fixes and UI tests.",
+    description: "Mint page for Pool Party's NFT collection.",
   },
   {
     title: "Solty Krakens Mint",
-    slug: "soltymint",
     link: "https://soltymint.vercel.app/",
-    stack: ["Next.js", "Candy Machine v3"],
-    description: "NFT mint site for the Solty Krakens collection.",
+    description: "Mint site for the Solty Krakens NFT collection.",
   },
   {
     title: "Solteria",
-    slug: "solteria",
     link: "https://solteria-six.vercel.app",
-    stack: ["Next.js", "Web3"],
-    description: "Lottery-style Web3 UI prototype on Solana.",
-  },
-  {
-    title: "Member App",
-    slug: "memberapp",
-    link: "https://memberapp.vercel.app",
-    stack: ["Next.js"],
-    description: "Prototype member portal for gated content / subscriptions.",
+    description: "Lottery-style Web3 prototype on Solana.",
   },
   {
     title: "VerifiedSwap",
-    slug: "verifiedswap",
     link: "https://verifiedswap.vercel.app",
-    stack: ["Next.js", "Web3"],
-    description: "Prototype Frontend for a token swap / DEX concept.",
+    description: "Frontend prototype for a token swap concept.",
+  },
+  {
+    title: "Member App",
+    link: "https://memberapp.vercel.app",
+    description: "Prototype portal for gated content and subscriptions.",
+  },
+  {
+    title: "Spanish Finals Quiz",
+    link: "https://spanish-finals.vercel.app",
+    description: "Quiz app I built to study for my Spanish final.",
   },
 ];
 
-const experiences = [
+const skills = [
+  { category: "Languages", items: ["TypeScript", "JavaScript", "C#", "SQL"] },
   {
-    company: "Avivar Inc",
-    role: "Software Developer / Consultant",
-    period: "Feb 2025 – Present",
-    location: "Montreal, QC",
-    bullets: [
-      "Lead developer for DrivingCourses.com, a North America–wide platform built with Next.js, .NET, and SQL Server.",
-      "Built AI-powered data extraction pipelines and integrated Google Places API for large-scale business discovery.",
-      "Developed an internal enterprise management system for scheduling, reporting, and multi-location operations.",
+    category: "Frontend",
+    items: ["React", "Next.js", "TailwindCSS", "TanStack", "Vite", "SSR/SSG"],
+  },
+  {
+    category: "Backend",
+    items: ["Node.js", ".NET", "REST APIs", "Webhooks"],
+  },
+  {
+    category: "Mobile & Desktop",
+    items: ["Capacitor (iOS/Android)", "Electron"],
+  },
+  {
+    category: "Databases",
+    items: ["PostgreSQL", "SQL Server", "Supabase"],
+  },
+  {
+    category: "AI & Automation",
+    items: [
+      "OpenAI APIs",
+      "LLM integration",
+      "content pipelines",
+      "document parsing",
+      "automation workflows",
     ],
   },
   {
-    company: "Pool Party",
-    role: "Frontend Developer (Web3 Savings & NFT Platform)",
-    period: "Apr 2023 – Jan 2024",
-    location: "Remote",
-    bullets: [
-      "Developed and maintained the DApp for NFT minting, staking, airdrops, and token-holder utilities.",
-      "Implemented Candy Machine v3 UI, wallet adapters, and on-chain interactions for mint, claim, and staking flows.",
-      "Built real-time dashboards and internal tools for airdrop automation and transaction monitoring.",
+    category: "SaaS & Systems",
+    items: [
+      "Stripe billing",
+      "auth systems",
+      "analytics",
+      "distributed workflows",
+      "multi-tenant SaaS architecture",
     ],
   },
   {
-    company: "Eighties",
-    role: "Founding Full-Stack Developer (Web3 Gaming)",
-    period: "Jun 2022 – Sep 2022",
-    location: "Remote",
-    bullets: [
-      "Built the flagship justcoinflip.xyz game using Next.js and Solana program integrations, reaching 3,000+ daily active users.",
-      "Implemented wallet flows, provably fair gameplay logic, and responsive UI.",
-      "Designed and implemented the full front-end and logic for HILO, an advanced on-chain prediction card game.",
+    category: "Web3",
+    items: [
+      "Solana",
+      "wallet adapters",
+      "Candy Machine v3",
+      "on-chain transaction flows",
     ],
   },
   {
-    company: "Freelancing",
-    role: "Freelance Full-Stack Developer",
-    period: "2019 – Present",
-    location: "Montreal, QC",
-    bullets: [
-      "Delivered 20+ production web applications for founders and small businesses using React, Next.js, Node.js, and cloud platforms.",
-      "Built dashboards, analytics tools, e-commerce flows, automation systems, and internal business tools.",
-      "Managed the full lifecycle: requirements, UX, implementation, QA, deployment, and maintenance.",
-    ],
+    category: "DevOps & Tools",
+    items: ["Git", "Docker", "Linux", "Vercel", "Railway", "Netlify", "CI/CD"],
   },
 ];
+
+const education = [
+  {
+    period: "2024 – 2027",
+    school: "John Abbott College",
+    detail: "Computer Science Technical Program · Dean's List every semester",
+  },
+  {
+    period: "2025",
+    school: "McGill University",
+    detail: "Computer Science Summer Program",
+  },
+  {
+    period: "2024",
+    school: "Dawson College",
+    detail:
+      "Artificial Intelligence Certification: AI fundamentals, neural networks, and applied ML, taught by professors from the Dawson Accelerator program",
+  },
+  {
+    period: "2019 – 2024",
+    school: "West Island College",
+    detail: "High School Diploma, High Sciences",
+  },
+];
+
+const navLinks = [
+  { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#skills", label: "Skills" },
+  { href: "#education", label: "Education" },
+  { href: "#contact", label: "Contact" },
+];
+
+function ExternalLink({
+  href,
+  children,
+  className = "",
+}: {
+  href: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className={`text-accent transition-opacity hover:opacity-70 ${className}`}
+    >
+      {children}
+    </a>
+  );
+}
+
+function Section({
+  id,
+  title,
+  sub,
+  children,
+}: {
+  id: string;
+  title: string;
+  sub?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} className="scroll-mt-24 border-t border-line py-16 sm:py-20">
+      <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
+        {title}
+      </h2>
+      {sub && <p className="mt-2 max-w-2xl text-sm text-muted">{sub}</p>}
+      <div className="mt-10">{children}</div>
+    </section>
+  );
+}
 
 export default function PortfolioPage() {
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-50">
-      <div className="mx-auto flex max-w-6xl flex-col gap-16 px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-        {/* HERO */}
-        <section className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-sky-400">
-              Portfolio
-            </p>
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-              Fanuel Wara
-            </h1>
-            <p className="text-lg text-slate-300">
-              Full-Stack Software Developer with 5+ years of experience building
-              production-grade platforms across web, AI, and Web3 — from{" "}
-              <span className="font-semibold text-sky-300">
-                Next.js + .NET systems
-              </span>{" "}
-              to{" "}
-              <span className="font-semibold text-sky-300">
-                Solana-integrated DApps
-              </span>
-              .
-            </p>
-            <p className="max-w-2xl text-sm text-slate-400">
-              I like shipping real products: AI-powered tools, geospatial
-              platforms, and Web3 apps with thousands of users. Currently
-              studying Computer Science at John Abbott College (2024–2027) and
-              consulting at Avivar Inc.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href="mailto:fanuelwara05@gmail.com"
-                className="rounded-full bg-sky-500 px-5 py-2 text-sm font-semibold text-slate-950 transition hover:bg-sky-400"
-              >
-                Contact me
-              </a>
-              <a
-                href="https://github.com/fwara07"
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-slate-600 px-5 py-2 text-sm font-medium text-slate-100 transition hover:border-sky-400 hover:text-sky-300"
-              >
-                GitHub
-              </a>
-              <a
-                href="https://www.linkedin.com/in/fwara"
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-slate-600 px-5 py-2 text-sm font-medium text-slate-100 transition hover:border-sky-400 hover:text-sky-300"
-              >
-                LinkedIn
-              </a>
-            </div>
-          </div>
-
-          <div className="mt-4 w-full max-w-sm rounded-3xl border border-slate-800 bg-slate-900/40 p-5 shadow-xl shadow-sky-500/10 lg:mt-0">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.25em] text-slate-400">
-              Highlights
-            </h2>
-            <ul className="mt-4 space-y-3 text-sm text-slate-200">
-              <li>• Built Web3 platforms with 3,000+ daily active users.</li>
-              <li>• Delivered 20+ production apps for clients and startups.</li>
-              <li>• Early AI builder using OpenAI APIs before ChatGPT.</li>
-              <li>• Experience across AI, Web, and Web3 stacks.</li>
-            </ul>
-          </div>
-        </section>
-
-        {/* EXPERIENCE */}
-        <section id="experience" className="space-y-6">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
-              Experience
-            </h2>
-            <p className="text-sm text-slate-400">
-              Roles where I shipped real products and platforms.
-            </p>
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-            <div className="space-y-6">
-              {experiences.map((exp) => (
-                <article
-                  key={exp.company + exp.period}
-                  className="rounded-2xl border border-slate-800 bg-slate-900/40 p-5"
+    <div className="min-h-screen">
+      <header className="sticky top-0 z-10 border-b border-line bg-surface/85 backdrop-blur">
+        <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+          <a href="#" className="text-sm font-semibold tracking-tight">
+            Fanuel Wara
+          </a>
+          <div className="flex items-center gap-5">
+            <div className="hidden items-center gap-5 sm:flex">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="text-sm text-muted transition-colors hover:text-ink"
                 >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="text-sm font-semibold text-slate-50">
-                      {exp.role}
-                    </h3>
-                    <span className="text-xs font-medium text-slate-400">
-                      {exp.period}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs font-medium text-slate-400">
-                    {exp.company} · {exp.location}
-                  </p>
-                  <ul className="mt-3 space-y-2 text-xs text-slate-300">
-                    {exp.bullets.map((b) => (
-                      <li key={b}>• {b}</li>
-                    ))}
-                  </ul>
-                </article>
+                  {link.label}
+                </a>
               ))}
             </div>
-
-            <div className="space-y-4">
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
-                <h3 className="text-sm font-semibold text-slate-50">
-                  Education
-                </h3>
-                <div className="mt-3 space-y-3 text-xs text-slate-300">
-                  <div>
-                    <p className="font-medium">
-                      John Abbott College — Computer Science
-                    </p>
-                    <p>2024 – 2027 · 3-year technical program</p>
-                  </div>
-                  <div>
-                    <p className="font-medium">
-                      Dawson College — Accelerated AI Program
-                    </p>
-                    <p>Certification · 2024</p>
-                  </div>
-                  <div>
-                    <p className="font-medium">
-                      McGill University — CS Summer Program
-                    </p>
-                    <p>Summer 2025</p>
-                  </div>
-                  <div>
-                    <p className="font-medium">West Island College</p>
-                    <p>Private High School</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
-                <h3 className="text-sm font-semibold text-slate-50">
-                  Quick stats
-                </h3>
-                <ul className="mt-3 space-y-2 text-xs text-slate-300">
-                  <li>• 5+ years building for the web.</li>
-                  <li>• 20+ shipped client & personal projects.</li>
-                  <li>• Experience in both Web2 and Web3 stacks.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* MAIN PROJECTS */}
-        <section id="projects" className="space-y-6">
-          <div className="flex items-baseline justify-between gap-2">
-            <div>
-              <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
-                Selected Projects
-              </h2>
-              <p className="text-sm text-slate-400">
-                A few things I&apos;ve built or helped ship.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-2">
-            {mainProjects.map((project) => (
-              <article
-                key={project.title}
-                className="flex flex-col rounded-2xl border border-slate-800 bg-slate-900/40 p-5"
-              >
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-slate-50">
-                    {project.title}
-                  </h3>
-                  <span className="text-xs font-medium text-slate-400">
-                    {project.year}
-                  </span>
-                </div>
-                <p className="mt-1 text-xs font-medium text-slate-400">
-                  {project.role}
-                </p>
-                <p className="mt-3 text-xs text-slate-300">
-                  {project.description}
-                </p>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {project.stack.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] text-slate-200"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                {project.link && project.link !== "#" && (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-3 text-xs font-semibold text-sky-400 hover:text-sky-300"
-                  >
-                    View project ↗
-                  </a>
-                )}
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* MORE PROJECTS */}
-        <section id="more-projects" className="space-y-6">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
-              More Projects
-            </h2>
-            <p className="text-sm text-slate-400">
-              Smaller apps, experiments, and prototypes deployed over the years.
-            </p>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {otherProjects.map((project) => (
-              <article
-                key={project.slug}
-                className="flex flex-col rounded-2xl border border-slate-800 bg-slate-900/40 p-4"
-              >
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-slate-50">
-                    {project.title}
-                  </h3>
-                </div>
-                <p className="mt-2 text-[11px] text-slate-400">
-                  {project.description}
-                </p>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {project.stack.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-slate-800 px-2 py-0.5 text-[10px] text-slate-200"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                {project.link && (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-3 text-[11px] font-semibold text-sky-400 hover:text-sky-300"
-                  >
-                    Open ↗
-                  </a>
-                )}
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* SKILLS */}
-        <section id="skills" className="space-y-6">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
-              Skills & Stack
-            </h2>
-            <p className="text-sm text-slate-400">
-              The tools and ecosystems I work with the most.
-            </p>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-3">
-            {Object.entries(skills).map(([category, items]) => (
-              <div
-                key={category}
-                className="rounded-2xl border border-slate-800 bg-slate-900/40 p-5"
-              >
-                <h3 className="text-sm font-semibold text-slate-50">
-                  {category}
-                </h3>
-                <ul className="mt-3 space-y-1.5 text-xs text-slate-300">
-                  {items.map((item) => (
-                    <li key={item}>• {item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* CONTACT */}
-        <section
-          id="contact"
-          className="space-y-4 border-t border-slate-800 pt-8"
-        >
-          <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
-            Let’s build something
-          </h2>
-          <p className="max-w-xl text-sm text-slate-400">
-            I&apos;m open to internships, part-time roles, and collaborations on
-            interesting products in AI, Web3, and full-stack development.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href="mailto:fanuelwara05@gmail.com"
-              className="rounded-full bg-sky-500 px-5 py-2 text-sm font-semibold text-slate-950 transition hover:bg-sky-400"
-            >
-              Email me
-            </a>
             <a
               href="https://github.com/fwara07"
               target="_blank"
               rel="noreferrer"
-              className="text-sm font-medium text-sky-300 hover:text-sky-200"
+              className="text-sm font-medium text-muted transition-colors hover:text-ink"
             >
-              github.com/fwara07
+              GitHub
             </a>
           </div>
+        </nav>
+      </header>
+
+      <main className="mx-auto max-w-5xl px-6">
+        {/* HERO */}
+        <section className="py-16 sm:py-24">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-faint">
+            Full-Stack Developer & Founder · AI · SaaS · Web3
+          </p>
+          <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
+            Fanuel Wara
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+            I like taking an idea, shipping it, and watching real users show up.
+            Most recently that was{" "}
+            <ExternalLink href="https://facelessvidz.com" className="font-medium">
+              FacelessVidz
+            </ExternalLink>
+            , an AI video SaaS I built solo:{" "}
+            <span className="font-medium text-ink">10,000+ users</span> and{" "}
+            <span className="font-medium text-ink">$19K+ ARR</span> in its first
+            three months.
+          </p>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+            I&apos;ve been shipping for over five years across SaaS, AI, and
+            Web3. Right now I study Computer Science at John Abbott College, on
+            the Dean&apos;s List every semester, and build the rest of the time.
+          </p>
+          <p className="mt-4 font-mono text-xs text-faint">
+            Montreal, QC · Open to full-time roles, internships, and co-ops ·
+            Available Summer 2026
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href="mailto:fanuelwara05@gmail.com"
+              className="rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-surface transition-opacity hover:opacity-80"
+            >
+              Get in touch
+            </a>
+            <ExternalLink href="https://github.com/fwara07" className="text-sm font-medium">
+              GitHub ↗
+            </ExternalLink>
+            <ExternalLink
+              href="https://www.linkedin.com/in/fwara"
+              className="text-sm font-medium"
+            >
+              LinkedIn ↗
+            </ExternalLink>
+          </div>
         </section>
-      </div>
-    </main>
+
+        {/* STATS */}
+        <section aria-label="Highlights" className="border-y border-line">
+          <dl className="grid grid-cols-2 gap-x-8 gap-y-10 py-10 md:grid-cols-4">
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <dd className="text-3xl font-semibold tracking-tight tabular-nums">
+                  {stat.value}
+                </dd>
+                <dt className="mt-2 text-sm leading-snug text-muted">
+                  {stat.label}
+                </dt>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        {/* EXPERIENCE */}
+        <Section id="experience" title="Experience">
+          <div className="space-y-12">
+            {experiences.map((exp) => (
+              <article
+                key={exp.company + exp.period}
+                className="grid gap-3 sm:grid-cols-[180px_1fr] sm:gap-8"
+              >
+                <p className="pt-0.5 font-mono text-xs text-faint">
+                  {exp.period}
+                </p>
+                <div>
+                  <h3 className="font-semibold">{exp.role}</h3>
+                  <p className="mt-0.5 text-sm text-muted">
+                    {exp.company} · {exp.location}
+                  </p>
+                  <ul className="mt-4 list-disc space-y-2 pl-4 text-sm leading-relaxed text-muted marker:text-faint">
+                    {exp.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Section>
+
+        {/* PROJECTS */}
+        <Section
+          id="projects"
+          title="Selected Work"
+          sub="Some solo, some for clients. All shipped."
+        >
+          <article className="rounded-lg border border-line p-6 sm:p-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-lg font-semibold tracking-tight">
+                {featuredProject.title}
+              </h3>
+              <span className="font-mono text-xs text-faint">
+                {featuredProject.year}
+              </span>
+            </div>
+            <p className="mt-0.5 text-sm text-muted">{featuredProject.role}</p>
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+              {featuredProject.metrics.map((metric) => (
+                <span key={metric} className="text-sm font-medium">
+                  {metric}
+                </span>
+              ))}
+            </div>
+            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
+              {featuredProject.description}
+            </p>
+            <p className="mt-5 font-mono text-xs text-faint">
+              {featuredProject.stack.join(" · ")}
+            </p>
+            <ExternalLink
+              href={featuredProject.link}
+              className="mt-4 inline-block text-sm font-medium"
+            >
+              facelessvidz.com ↗
+            </ExternalLink>
+          </article>
+
+          <div className="mt-5 grid gap-5 md:grid-cols-2">
+            {projects.map((project) => (
+              <article
+                key={project.title}
+                className="flex flex-col rounded-lg border border-line p-6 transition-colors hover:border-faint"
+              >
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="font-semibold">{project.title}</h3>
+                  <span className="shrink-0 font-mono text-xs text-faint">
+                    {project.year}
+                  </span>
+                </div>
+                <p className="mt-0.5 text-xs text-muted">{project.role}</p>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
+                  {project.description}
+                </p>
+                <p className="mt-4 font-mono text-xs text-faint">
+                  {project.stack.join(" · ")}
+                </p>
+                {project.link && (
+                  <ExternalLink
+                    href={project.link}
+                    className="mt-3 text-sm font-medium"
+                  >
+                    View project ↗
+                  </ExternalLink>
+                )}
+              </article>
+            ))}
+          </div>
+        </Section>
+
+        {/* MORE PROJECTS */}
+        <Section
+          id="more-projects"
+          title="More Projects"
+          sub="Smaller experiments and prototypes. I ship a lot."
+        >
+          <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            {otherProjects.map((project) => (
+              <div key={project.title}>
+                <ExternalLink
+                  href={project.link}
+                  className="text-sm font-medium text-ink hover:opacity-100"
+                >
+                  {project.title} <span className="text-faint">↗</span>
+                </ExternalLink>
+                <p className="mt-1 text-sm leading-relaxed text-muted">
+                  {project.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        {/* SKILLS */}
+        <Section id="skills" title="Skills">
+          <dl className="divide-y divide-line border-y border-line">
+            {skills.map(({ category, items }) => (
+              <div
+                key={category}
+                className="grid gap-1 py-4 sm:grid-cols-[220px_1fr] sm:gap-8"
+              >
+                <dt className="text-sm font-medium">{category}</dt>
+                <dd className="text-sm leading-relaxed text-muted">
+                  {items.join(" · ")}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+
+        {/* EDUCATION */}
+        <Section id="education" title="Education & Recognition">
+          <div className="space-y-8">
+            {education.map((entry) => (
+              <div
+                key={entry.school}
+                className="grid gap-1 sm:grid-cols-[180px_1fr] sm:gap-8"
+              >
+                <p className="pt-0.5 font-mono text-xs text-faint">
+                  {entry.period}
+                </p>
+                <div>
+                  <h3 className="text-sm font-semibold">{entry.school}</h3>
+                  <p className="mt-0.5 text-sm leading-relaxed text-muted">
+                    {entry.detail}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <h3 className="mt-12 text-sm font-semibold uppercase tracking-wide text-faint">
+            Hackathons
+          </h3>
+          <div className="mt-4 grid gap-1 sm:grid-cols-[180px_1fr] sm:gap-8">
+            <p className="pt-0.5 font-mono text-xs text-faint">Jan 2026</p>
+            <div>
+              <h3 className="text-sm font-semibold">
+                ConUHacks X · Concordia University
+              </h3>
+              <p className="mt-0.5 text-sm leading-relaxed text-muted">
+                An AI coding-education app for the problem of learning to code
+                when AI does the work for you. GitHub integration tracked what
+                learners actually wrote, and the AI coached fundamentals instead
+                of handing over answers. Designed, built, and shipped in 24
+                hours.
+              </p>
+            </div>
+          </div>
+        </Section>
+
+        {/* CONTACT */}
+        <Section
+          id="contact"
+          title="Get in touch"
+          sub="I'm after full-time roles, internships, and co-ops for Summer 2026. If you want someone who has already taken a product from zero to paying users, let's talk."
+        >
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="mailto:fanuelwara05@gmail.com"
+              className="rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-surface transition-opacity hover:opacity-80"
+            >
+              fanuelwara05@gmail.com
+            </a>
+            <ExternalLink
+              href="https://www.linkedin.com/in/fwara"
+              className="text-sm font-medium"
+            >
+              LinkedIn ↗
+            </ExternalLink>
+            <ExternalLink
+              href="https://github.com/fwara07"
+              className="text-sm font-medium"
+            >
+              GitHub ↗
+            </ExternalLink>
+          </div>
+        </Section>
+      </main>
+
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-8">
+          <p className="text-sm text-muted">© 2026 Fanuel Wara</p>
+          <p className="font-mono text-xs text-faint">
+            Montreal, QC · English (native) · French (fluent)
+          </p>
+        </div>
+      </footer>
+    </div>
   );
 }
