@@ -48,7 +48,7 @@ const mainProjects = [
     description:
       "An intelligent budgeting platform that lets users upload bank statements and receive categorized spending insights. Features include swipe-based classification, recurring-payment detection, automated summaries, and real-time budget projections. Built a mobile-first UI and optimized parsing flows for large CSV/PDF files.",
     role: "Creator / Full-Stack Developer",
-    link: "https://budgetreveal.vercel.app",
+    link: "https://budgetreveal.app",
   },
   {
     title: "BuzzDoc — AI Document Analysis",
