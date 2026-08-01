@@ -25,7 +25,7 @@ const experiences = [
     period: "Feb 2025 – Present",
     location: "Montreal, QC",
     bullets: [
-      "Lead developer on DrivingCourses.com, a nationwide driving school directory. Next.js and .NET 8/9 on AWS, server-rendered so search engines actually like it.",
+      "Lead developer on DrivingCourses.com, a Canada-wide driving school directory. Next.js and .NET 8/9 on AWS, server-rendered so search engines actually like it.",
       "Built a multi-tenant driving school platform that ships as a website, a mobile app, and a desktop app from one React + Vite codebase, using TanStack, Capacitor, and Electron.",
       "Wrote AI-assisted crawling and extraction pipelines on the Google Places API. Ingested 2,000+ driving schools with full structured data and cut manual entry by about 80%.",
       "Built the data models, geolocation search, and AWS image processing workflows behind tens of thousands of records.",
@@ -55,7 +55,7 @@ const experiences = [
   {
     company: "Freelance",
     role: "Full-Stack Developer",
-    period: "Jan 2020 – Present",
+    period: "Jan 2022 – Present",
     location: "Montreal, QC",
     bullets: [
       "Delivered 20+ production apps for startups and small businesses across SaaS, AI, and the web.",
@@ -90,7 +90,7 @@ const projects = [
     year: "2025",
     role: "Lead Engineer · Avivar Inc",
     description:
-      "A nationwide driving school directory. Server-rendered pages built for SEO, geolocation search, and AI-assisted data ingestion that loaded 2,000+ schools with about 80% less manual entry.",
+      "A driving school directory covering Canada, with US and EU expansion on the roadmap. Server-rendered pages built for SEO, geolocation search, and AI-assisted data ingestion that loaded 2,000+ schools with about 80% less manual entry.",
     stack: ["Next.js", ".NET 8/9", "SQL Server", "AWS"],
     link: null,
   },
@@ -361,9 +361,9 @@ export default function PortfolioPage() {
             three months.
           </p>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-            I&apos;ve been shipping for over five years across SaaS, AI, and
-            Web3. Right now I study Computer Science at John Abbott College, on
-            the Dean&apos;s List every semester, and build the rest of the time.
+            I build production platforms across web, AI, and Web3. Right now I
+            study Computer Science at John Abbott College, on the Dean&apos;s
+            List every semester, and ship the rest of the time.
           </p>
           <p className="mt-4 font-mono text-xs text-faint">
             Montreal, QC · Open to full-time roles, internships, and co-ops ·
