@@ -101,7 +101,7 @@ const projects = [
     description:
       "Upload a bank statement, get your spending categorized and explained. Recurring-payment detection, automated summaries, and live budget projections in a mobile-first UI that handles big CSV and PDF files without choking.",
     stack: ["Next.js", "TypeScript", "Node.js"],
-    link: "https://budgetreveal.app",
+    link: "https://budgetreveal.com",
   },
   {
     title: "Eighties · justcoinflip.xyz",
