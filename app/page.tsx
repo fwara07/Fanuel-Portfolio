@@ -1,22 +1,101 @@
+import { Effects } from "./effects";
+import { SiteNav } from "./site-nav";
+
+// Stagger delay for an animation, as a CSS custom property.
+const d = (seconds: number) =>
+  ({ "--d": `${seconds}s` }) as React.CSSProperties;
+
+const GITHUB = "https://github.com/fwara07";
+// Files in /public need the GitHub Pages base path added by hand.
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+/* ------------------------------------------------------------------ */
+/* Content                                                             */
+/* ------------------------------------------------------------------ */
+
 const stats = [
   { value: "10,000+", label: "users on FacelessVidz, built solo" },
-  { value: "$19K+", label: "ARR three months after launch" },
-  { value: "3,000+", label: "daily actives on a Web3 game I helped found" },
-  { value: "20+", label: "apps shipped for clients and myself" },
+  { value: "~1,000", label: "users on SnapBuff, launched in 2026" },
+  { value: "3,000+", label: "daily actives on justcoinflip" },
+  { value: "1st", label: "place at HackDecouverte, out of 185" },
 ];
 
+type Flagship = {
+  name: string;
+  tagline: string;
+  year: string;
+  role: string;
+  metric: { value: string; label: string };
+  extraMetrics: string[];
+  description: string;
+  stack: string[];
+  link: { href: string; label: string };
+  note?: string;
+};
+
+const flagships: Flagship[] = [
+  {
+    name: "FacelessVidz",
+    tagline: "AI video ads, made by chatting",
+    year: "2026",
+    role: "Founder · solo build",
+    metric: { value: "10,000+", label: "users" },
+    extraMetrics: ["$19K+ ARR", "43x MRR growth in 3 months"],
+    description:
+      "An AI SaaS that turns out short-form videos and UGC-style ads. You build a workflow on a node canvas (or ask Claude to build it for you), and it handles scripts, images, voice, and clips end to end. I built the product, the AI pipelines, Stripe billing, and the growth loops myself.",
+    stack: ["Next.js", "TypeScript", "Node.js", "Supabase", "Stripe", "AI pipelines"],
+    link: { href: "https://facelessvidz.com", label: "facelessvidz.com" },
+  },
+  {
+    name: "SnapBuff",
+    tagline: "A week of content from one car",
+    year: "2026",
+    role: "Founder · solo build",
+    metric: { value: "~1,000", label: "users" },
+    extraMetrics: ["Live since August 2026"],
+    description:
+      "Detail shops already film every car they work on. SnapBuff takes that footage and returns ready-to-post 9:16 reels, carousels, captions, and hashtags. It always uses their real work and never fakes the car. A video worker renders everything in the background.",
+    stack: ["Next.js", "TypeScript", "Supabase", "Stripe", "FFmpeg worker", "Fly.io"],
+    link: { href: "https://snapbuff.com", label: "snapbuff.com" },
+    note: "Closed source",
+  },
+  {
+    name: "justcoinflip",
+    tagline: "On-chain games on Solana",
+    year: "2022",
+    role: "Founding full-stack developer · Eighties",
+    metric: { value: "3,000+", label: "daily actives" },
+    extraMetrics: ["Reached in 4 months"],
+    description:
+      "An on-chain game platform where I built the UI, wallet flows, and core game logic, plus HILO, a prediction card game. The hard part was making blockchain transactions feel instant to players.",
+    stack: ["Next.js", "TypeScript", "Solana", "Wallet adapters"],
+    link: { href: "https://www.justcoinflip.xyz", label: "justcoinflip.xyz" },
+    note: "Closed source",
+  },
+];
+
+
 const experiences = [
+  {
+    company: "SnapBuff",
+    role: "Founder & Full-Stack Developer",
+    period: "Aug 2026 – Present",
+    location: "Montreal, QC",
+    bullets: [
+      "Built and launched snapbuff.com, a content tool for auto detailing shops. Close to 1,000 users so far.",
+      "Monorepo with a Next.js app, a background video worker, Supabase, and Stripe subscriptions priced by upload.",
+    ],
+  },
   {
     company: "FacelessVidz",
     role: "Founder & Full-Stack Developer",
     period: "Feb 2026 – Present",
     location: "Montreal, QC",
     bullets: [
-      "Built and launched FacelessVidz.com, a SaaS for automated viral short-form video. Grew it to 10,000+ users and thousands of weekly active visitors, all product-led.",
+      "Built and launched FacelessVidz.com and grew it to 10,000+ users, all product-led.",
       "Took MRR from $36 in February to $1,534 by late April. About 43x in under three months.",
-      "Designed the whole architecture: Next.js, TypeScript, Node.js, and Supabase, plus AI pipelines for scripts, content ideation, and automated video production.",
-      "Built the unglamorous parts too: Stripe subscriptions, tiers, webhooks, auth, session management, and internal analytics.",
-      "Owned the entire lifecycle, from idea to UX to architecture to deployment.",
+      "Designed the whole architecture: Next.js, TypeScript, Node.js, Supabase, and AI pipelines for scripts, ideation, and video production.",
+      "Built the unglamorous parts too: Stripe subscriptions, webhooks, auth, sessions, and internal analytics.",
     ],
   },
   {
@@ -25,21 +104,9 @@ const experiences = [
     period: "Feb 2025 – Present",
     location: "Montreal, QC",
     bullets: [
-      "Lead developer on DrivingCourses.com, a Canada-wide driving school directory. Next.js and .NET 8/9 on AWS, server-rendered so search engines actually like it.",
-      "Built a multi-tenant driving school platform that ships as a website, a mobile app, and a desktop app from one React + Vite codebase, using TanStack, Capacitor, and Electron.",
-      "Wrote AI-assisted crawling and extraction pipelines on the Google Places API. Ingested 2,000+ driving schools with full structured data and cut manual entry by about 80%.",
-      "Built the data models, geolocation search, and AWS image processing workflows behind tens of thousands of records.",
-      "Also shipped an internal enterprise system for scheduling, reporting, and multi-location operations in .NET and SQL Server.",
-    ],
-  },
-  {
-    company: "Eighties (Web3 Gaming)",
-    role: "Founding Full-Stack Developer",
-    period: "Jun 2022 – Sep 2022",
-    location: "Remote",
-    bullets: [
-      "Joined the founding team and built the core on-chain game systems and real-time UI. The platform hit 3,000+ daily active users within four months.",
-      "Implemented Solana wallet integrations, transaction handling, and the entire Next.js/TypeScript frontend.",
+      "Lead developer on DrivingCourses.com, a Canada-wide driving school directory. Next.js and .NET 8/9 on AWS, server-rendered for SEO.",
+      "Built a multi-tenant driving school platform that ships as a website, mobile app, and desktop app from one React + Vite codebase.",
+      "Wrote AI-assisted crawling pipelines on the Google Places API that ingested 2,000+ schools and cut manual entry by about 80%.",
     ],
   },
   {
@@ -49,7 +116,15 @@ const experiences = [
     location: "Remote",
     bullets: [
       "Built NFT minting, staking, and token-holder dashboards with Next.js, TypeScript, TailwindCSS, and wallet adapters.",
-      "Shipped real-time community dashboards that cleaned up the platform's core flows.",
+    ],
+  },
+  {
+    company: "Eighties (Web3 Gaming)",
+    role: "Founding Full-Stack Developer",
+    period: "Jun 2022 – Sep 2022",
+    location: "Remote",
+    bullets: [
+      "Joined the founding team of justcoinflip and built the on-chain game systems and real-time UI. 3,000+ daily active users within four months.",
     ],
   },
   {
@@ -58,212 +133,164 @@ const experiences = [
     period: "Jan 2022 – Present",
     location: "Montreal, QC",
     bullets: [
-      "Delivered 20+ production apps for startups and small businesses across SaaS, AI, and the web.",
-      "The specialty: rough idea in, working MVP out, fast. Then I stick around for deployment and maintenance.",
+      "Delivered 20+ production apps for startups and small businesses. Rough idea in, working MVP out, fast.",
     ],
   },
 ];
 
-const featuredProject = {
-  title: "FacelessVidz",
-  year: "2026",
-  role: "Founder & Full-Stack Developer",
-  metrics: ["10,000+ users", "$19K+ ARR", "43x revenue growth in 3 months"],
-  description:
-    "An AI SaaS that turns out viral short-form videos automatically. Script generation, content ideation, and video production all run as pipelines I built. Stripe handles the subscriptions. Growth loops handle the users. I handle everything else.",
-  stack: ["Next.js", "TypeScript", "Node.js", "Supabase", "Stripe", "OpenAI"],
-  link: "https://facelessvidz.com",
-};
-
-const projects = [
+const moreWork = [
   {
-    title: "Multi-Tenant Driving School Platform",
+    title: "BudgetReveal",
     year: "2025",
-    role: "Software Developer · Avivar Inc",
     description:
-      "One React + Vite codebase, three products: a website, a mobile app via Capacitor, and a desktop app via Electron. Multi-tenant underneath, so one platform serves many driving schools.",
-    stack: ["React", "Vite", "TanStack", "Capacitor", "Electron"],
-    link: null,
+      "Upload a bank statement, get your spending categorized and explained. Gemini does the extraction; the UI does the rest.",
+    stack: "Next.js · TypeScript · Gemini",
+    link: "https://budgetreveal.com",
+    repo: `${GITHUB}/Budget-Reveal`,
   },
   {
     title: "DrivingCourses.com",
     year: "2025",
-    role: "Lead Engineer · Avivar Inc",
     description:
-      "A driving school directory covering Canada, with US and EU expansion on the roadmap. Server-rendered pages built for SEO, geolocation search, and AI-assisted data ingestion that loaded 2,000+ schools with about 80% less manual entry.",
-    stack: ["Next.js", ".NET 8/9", "SQL Server", "AWS"],
+      "Canada-wide driving school directory with geolocation search and AI-assisted data ingestion. Lead engineer at Avivar.",
+    stack: "Next.js · .NET · SQL Server · AWS",
     link: null,
+    repo: null,
   },
   {
-    title: "BudgetReveal",
+    title: "Multi-Tenant Driving School Platform",
     year: "2025",
-    role: "Creator & Full-Stack Developer",
     description:
-      "Upload a bank statement, get your spending categorized and explained. Recurring-payment detection, automated summaries, and live budget projections in a mobile-first UI that handles big CSV and PDF files without choking.",
-    stack: ["Next.js", "TypeScript", "Node.js"],
-    link: "https://budgetreveal.com",
-  },
-  {
-    title: "Eighties · justcoinflip.xyz",
-    year: "2022",
-    role: "Founding Full-Stack Developer",
-    description:
-      "An on-chain game platform that hit 3,000+ daily active users in four months. I built the UI, wallet flows, and core game logic, plus HILO, an on-chain prediction card game.",
-    stack: ["Next.js", "TypeScript", "Solana"],
-    link: "https://www.justcoinflip.xyz",
-  },
-  {
-    title: "Pool Party DApp",
-    year: "2023",
-    role: "Frontend Developer",
-    description:
-      "A Web3 savings and NFT platform: minting UI, staking, airdrops, and real-time dashboards for 500+ active users.",
-    stack: ["Next.js", "TypeScript", "Solana", "Candy Machine v3"],
-    link: "https://joinpoolparty.io",
+      "One React codebase, three products: website, mobile app via Capacitor, and desktop app via Electron.",
+    stack: "React · Vite · TanStack · Capacitor · Electron",
+    link: null,
+    repo: null,
   },
   {
     title: "BuzzDoc",
     year: "2021",
-    role: "Founder & Developer",
     description:
-      "AI document analysis, built and demoed before ChatGPT existed. Upload a document, get structured insights back. Presented it at school as an applied AI system.",
-    stack: ["Next.js", "Early OpenAI APIs"],
+      "AI document analysis built before ChatGPT existed. Upload a PDF, get summaries, keywords, and practice questions.",
+    stack: "Next.js · Firebase · OpenAI",
     link: "https://buzzdoc.vercel.app",
+    repo: `${GITHUB}/Buzzdoc-AI-Document-Analysis`,
+  },
+];
+
+// Public repositories with full READMEs.
+const repos = [
+  {
+    name: "Budget-Reveal",
+    blurb:
+      "Drop in a bank statement and Gemini pulls out every transaction, sorts it into categories, and writes a plain-English report on where the money went.",
+    detail: "Next.js 16 · TypeScript · Gemini · Recharts",
+    live: "https://budgetreveal.com",
+  },
+  {
+    name: "Buzzdoc-AI-Document-Analysis",
+    blurb:
+      "Upload a PDF and get summaries, keywords, explanations, practice questions, and notes back. Built in 2021, before ChatGPT made this normal.",
+    detail: "Next.js · TypeScript · Firebase · Stripe",
+    live: "https://buzzdoc.vercel.app",
+  },
+  {
+    name: "Gamezz",
+    blurb:
+      "A small browser game world for my Web Development course: an idle business sim, a two-player clicker, and a shop, with a Rick and Morty NPC that roasts you.",
+    detail: "JavaScript · jQuery · REST APIs · GitHub Pages",
+    live: "https://fwara07.github.io/Gamezz/",
+  },
+  {
+    name: "Fanuel-Portfolio",
+    blurb:
+      "This site. A Next.js static export, deployed to GitHub Pages by a GitHub Actions workflow on every push to main.",
+    detail: "Next.js · Tailwind CSS · GitHub Actions",
+    live: null,
   },
 ];
 
 const otherProjects = [
-  {
-    title: "Merged Casino",
-    link: "https://mergedcasino.vercel.app",
-    description: "Casino-style interface experiment with multiple game modules.",
-  },
-  {
-    title: "FX Replay",
-    link: "https://fxreplay.vercel.app",
-    description: "Replay market data and test trading strategies against it.",
-  },
-  {
-    title: "Solpop",
-    link: "https://solpop.vercel.app",
-    description: "Pop balloons on Solana for a shot at a jackpot.",
-  },
-  {
-    title: "PoolParty Mint UI",
-    link: "https://poolparty-pied.vercel.app",
-    description: "Mint page for Pool Party's NFT collection.",
-  },
-  {
-    title: "Solty Krakens Mint",
-    link: "https://soltymint.vercel.app/",
-    description: "Mint site for the Solty Krakens NFT collection.",
-  },
-  {
-    title: "Solteria",
-    link: "https://solteria-six.vercel.app",
-    description: "Lottery-style Web3 prototype on Solana.",
-  },
-  {
-    title: "VerifiedSwap",
-    link: "https://verifiedswap.vercel.app",
-    description: "Frontend prototype for a token swap concept.",
-  },
-  {
-    title: "Member App",
-    link: "https://memberapp.vercel.app",
-    description: "Prototype portal for gated content and subscriptions.",
-  },
-  {
-    title: "Spanish Finals Quiz",
-    link: "https://spanish-finals.vercel.app",
-    description: "Quiz app I built to study for my Spanish final.",
-  },
+  { title: "Merged Casino", link: "https://mergedcasino.vercel.app", description: "Casino-style interface with multiple game modules." },
+  { title: "FX Replay", link: "https://fxreplay.vercel.app", description: "Replay market data and test trading strategies." },
+  { title: "Solpop", link: "https://solpop.vercel.app", description: "Pop balloons on Solana for a shot at a jackpot." },
+  { title: "Solty Krakens Mint", link: "https://soltymint.vercel.app/", description: "Mint site for an NFT collection." },
+  { title: "Solteria", link: "https://solteria-six.vercel.app", description: "Lottery-style Web3 prototype on Solana." },
+  { title: "Spanish Finals Quiz", link: "https://spanish-finals.vercel.app", description: "Quiz app I built to study for my Spanish final." },
 ];
 
 const skills = [
   { category: "Languages", items: ["TypeScript", "JavaScript", "C#", "SQL"] },
-  {
-    category: "Frontend",
-    items: ["React", "Next.js", "TailwindCSS", "TanStack", "Vite", "SSR/SSG"],
-  },
-  {
-    category: "Backend",
-    items: ["Node.js", ".NET", "REST APIs", "Webhooks"],
-  },
-  {
-    category: "Mobile & Desktop",
-    items: ["Capacitor (iOS/Android)", "Electron"],
-  },
-  {
-    category: "Databases",
-    items: ["PostgreSQL", "SQL Server", "Supabase"],
-  },
-  {
-    category: "AI & Automation",
-    items: [
-      "OpenAI APIs",
-      "LLM integration",
-      "content pipelines",
-      "document parsing",
-      "automation workflows",
-    ],
-  },
-  {
-    category: "SaaS & Systems",
-    items: [
-      "Stripe billing",
-      "auth systems",
-      "analytics",
-      "distributed workflows",
-      "multi-tenant SaaS architecture",
-    ],
-  },
-  {
-    category: "Web3",
-    items: [
-      "Solana",
-      "wallet adapters",
-      "Candy Machine v3",
-      "on-chain transaction flows",
-    ],
-  },
-  {
-    category: "DevOps & Tools",
-    items: ["Git", "Docker", "Linux", "Vercel", "Railway", "Netlify", "CI/CD"],
-  },
+  { category: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "TanStack", "Vite"] },
+  { category: "Backend", items: ["Node.js", ".NET", "REST APIs", "Webhooks", "Background workers"] },
+  { category: "Data", items: ["PostgreSQL", "Supabase", "SQL Server"] },
+  { category: "AI", items: ["LLM APIs", "Multimodal extraction", "Video pipelines", "MCP"] },
+  { category: "SaaS", items: ["Stripe billing", "Auth", "Analytics", "Multi-tenant"] },
+  { category: "Mobile & Desktop", items: ["Capacitor", "Electron"] },
+  { category: "Web3", items: ["Solana", "Wallet adapters", "Candy Machine v3"] },
+  { category: "DevOps", items: ["Git", "Docker", "GitHub Actions", "AWS", "Vercel", "Fly.io"] },
 ];
 
 const education = [
+  { period: "2024 – 2027", school: "John Abbott College", detail: "Computer Science Technical Program · Dean's List every semester" },
+  { period: "2025", school: "McGill University", detail: "Computer Science Summer Program" },
+  { period: "2024", school: "Dawson College", detail: "Artificial Intelligence Certification: neural networks and applied ML, taught by professors from the Dawson Accelerator program" },
+  { period: "2019 – 2024", school: "West Island College", detail: "High School Diploma, High Sciences" },
+];
+
+const otherHackathons = [
   {
-    period: "2024 – 2027",
-    school: "John Abbott College",
-    detail: "Computer Science Technical Program · Dean's List every semester",
-  },
-  {
-    period: "2025",
-    school: "McGill University",
-    detail: "Computer Science Summer Program",
-  },
-  {
-    period: "2024",
-    school: "Dawson College",
+    date: "Jan 2026",
+    event: "ConUHacks X · Concordia University",
     detail:
-      "Artificial Intelligence Certification: AI fundamentals, neural networks, and applied ML, taught by professors from the Dawson Accelerator program",
+      "An AI coding coach for people learning to code while AI does the work for them. GitHub integration tracked what learners actually wrote, and the AI taught fundamentals instead of handing over answers. Built in 24 hours.",
+  },
+];
+
+// Volunteer work, community involvement, and hobbies.
+const beyondCode = [
+  {
+    kind: "Volunteering",
+    title: "CHSLD Bayview",
+    when: "12 weeks · last semester",
+    detail:
+      "Ran art activities with elderly residents of the long-term care home and helped look after the birds, cleaning their cages.",
   },
   {
-    period: "2019 – 2024",
-    school: "West Island College",
-    detail: "High School Diploma, High Sciences",
+    kind: "Church · Tech",
+    title: "Technical setup",
+    when: "Every Saturday since 2020",
+    detail:
+      "Every Saturday from 11 to 2, I handle the technical setup at my church. I started during COVID and have kept at it ever since.",
+  },
+  {
+    kind: "Church · Youth",
+    title: "Youth activities",
+    when: "Ongoing",
+    detail:
+      "I also help out with the youth activities at my church.",
+  },
+  {
+    kind: "Hobby",
+    title: "Basketball",
+    when: "Whenever I can",
+    detail:
+      "My favourite way to get away from the screen.",
   },
 ];
 
 const navLinks = [
+  { href: "#work", label: "Work" },
+  { href: "#pitch", label: "Pitch" },
+  { href: "#hackathons", label: "Hackathons" },
   { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#skills", label: "Skills" },
-  { href: "#education", label: "Education" },
+  { href: "#code", label: "Code" },
+  { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];
+
+/* ------------------------------------------------------------------ */
+/* Building blocks                                                     */
+/* ------------------------------------------------------------------ */
 
 function ExternalLink({
   href,
@@ -279,7 +306,7 @@ function ExternalLink({
       href={href}
       target="_blank"
       rel="noreferrer"
-      className={`text-accent transition-opacity hover:opacity-70 ${className}`}
+      className={`underline decoration-line decoration-1 underline-offset-4 transition-colors hover:decoration-accent ${className}`}
     >
       {children}
     </a>
@@ -293,327 +320,582 @@ function Section({
   children,
 }: {
   id: string;
-  title: string;
+  title: React.ReactNode;
   sub?: string;
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-24 border-t border-line py-16 sm:py-20">
-      <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
+    <section id={id} className="scroll-mt-20 py-20 sm:py-28">
+      <h2 data-reveal="up" className="max-w-3xl text-4xl leading-[1.05] tracking-tight sm:text-5xl">
         {title}
       </h2>
-      {sub && <p className="mt-2 max-w-2xl text-sm text-muted">{sub}</p>}
-      <div className="mt-10">{children}</div>
+      {sub && (
+        <p
+          data-reveal="up"
+          style={d(0.1)}
+          className="mt-4 max-w-2xl text-base leading-relaxed text-muted"
+        >
+          {sub}
+        </p>
+      )}
+      <div className="mt-12">{children}</div>
     </section>
   );
 }
 
-export default function PortfolioPage() {
+function Serif({ children }: { children: React.ReactNode }) {
+  return <span className="font-serif italic font-normal">{children}</span>;
+}
+
+function Chips({ items }: { items: string[] }) {
   return (
-    <div className="min-h-screen">
-      <header className="sticky top-0 z-10 border-b border-line bg-surface/85 backdrop-blur">
-        <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <a href="#" className="text-sm font-semibold tracking-tight">
-            Fanuel Wara
-          </a>
-          <div className="flex items-center gap-5">
-            <div className="hidden items-center gap-5 sm:flex">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="text-sm text-muted transition-colors hover:text-ink"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
+    <ul className="flex flex-wrap gap-1.5">
+      {items.map((item) => (
+        <li
+          key={item}
+          className="rounded-md bg-surface-2 px-2 py-0.5 text-xs text-muted"
+        >
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function FlagshipCard({
+  project,
+  big,
+  reveal,
+}: {
+  project: Flagship;
+  big?: boolean;
+  reveal: "scale" | "left" | "right";
+}) {
+  return (
+    <article
+      data-reveal={reveal}
+      className="spot group flex h-full flex-col rounded-2xl border border-line bg-card p-6 transition-[translate] duration-300 hover:-translate-y-1 sm:p-8"
+    >
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h3 className={`font-semibold tracking-tight ${big ? "text-3xl sm:text-4xl" : "text-2xl"}`}>
+            {project.name}
+          </h3>
+          <p className="mt-1 text-[15px] text-ink">{project.tagline}</p>
+          <p className="mt-1 text-sm text-muted">
+            {project.role} · {project.year}
+          </p>
+        </div>
+        <div className="shrink-0 sm:text-right">
+          <p data-count className={`font-serif leading-none tabular-nums ${big ? "text-5xl sm:text-6xl" : "text-4xl"}`}>
+            {project.metric.value}
+          </p>
+          <p className="mt-1 text-sm text-faint">{project.metric.label}</p>
+        </div>
+      </div>
+
+      <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium">
+        {project.extraMetrics.map((metric) => (
+          <li key={metric} className="flex items-center gap-2">
+            <span aria-hidden className={`h-1.5 w-1.5 rounded-full bg-accent`} />
+            {metric}
+          </li>
+        ))}
+      </ul>
+
+      <p className="mt-5 flex-1 text-[15px] leading-relaxed text-muted">
+        {project.description}
+      </p>
+
+      <div className="mt-6">
+        <Chips items={project.stack} />
+      </div>
+
+      <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+        <ExternalLink href={project.link.href} className="font-medium">
+          {project.link.label} ↗
+        </ExternalLink>
+        {project.note && (
+          <span className="text-sm text-faint">{project.note}</span>
+        )}
+      </div>
+    </article>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Page                                                                */
+/* ------------------------------------------------------------------ */
+
+export default function PortfolioPage() {
+  const [facelessvidz, snapbuff, justcoinflip] = flagships;
+
+  return (
+    <div id="top" className="min-h-screen">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-30 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-surface"
+      >
+        Skip to content
+      </a>
+      <Effects />
+      <SiteNav links={navLinks} />
+
+      <main id="main" className="relative z-10">
+        {/* HERO */}
+        <section className="relative overflow-hidden">
+          <div className="relative mx-auto max-w-6xl px-6 pb-16 pt-20 sm:pb-24 sm:pt-28">
             <a
-              href="https://github.com/fwara07"
+              href="https://snapbuff.com"
               target="_blank"
               rel="noreferrer"
-              className="text-sm font-medium text-muted transition-colors hover:text-ink"
+              style={d(0.05)}
+              className="intro-fade inline-flex items-center gap-2.5 rounded-full border border-line bg-card/80 px-3.5 py-1.5 text-xs text-muted backdrop-blur transition-colors hover:text-ink"
             >
-              GitHub
+              <span className="live-dot h-2 w-2 rounded-full bg-accent" />
+              Currently building SnapBuff · Montreal
             </a>
-          </div>
-        </nav>
-      </header>
 
-      <main className="mx-auto max-w-5xl px-6">
-        {/* HERO */}
-        <section className="py-16 sm:py-24">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-faint">
-            Full-Stack Developer & Founder · AI · SaaS · Web3
-          </p>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
-            Fanuel Wara
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-            I like taking an idea, shipping it, and watching real users show up.
-            Most recently that was{" "}
-            <ExternalLink href="https://facelessvidz.com" className="font-medium">
-              FacelessVidz
-            </ExternalLink>
-            , an AI video SaaS I built solo:{" "}
-            <span className="font-medium text-ink">10,000+ users</span> and{" "}
-            <span className="font-medium text-ink">$19K+ ARR</span> in its first
-            three months.
-          </p>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-            I build production platforms across web, AI, and Web3. Right now I
-            study Computer Science at John Abbott College, on the Dean&apos;s
-            List every semester, and ship the rest of the time.
-          </p>
-          <p className="mt-4 font-mono text-xs text-faint">
-            Montreal, QC · Open to full-time roles, internships, and co-ops ·
-            Available Summer 2026
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a
-              href="mailto:fanuelwara05@gmail.com"
-              className="rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-surface transition-opacity hover:opacity-80"
-            >
-              Get in touch
-            </a>
-            <ExternalLink href="https://github.com/fwara07" className="text-sm font-medium">
-              GitHub ↗
-            </ExternalLink>
-            <ExternalLink
-              href="https://www.linkedin.com/in/fwara"
-              className="text-sm font-medium"
-            >
-              LinkedIn ↗
-            </ExternalLink>
-          </div>
-        </section>
+            <h1 className="mt-8 max-w-4xl text-5xl font-semibold leading-[0.98] tracking-tight sm:text-7xl">
+              <span className="intro-line">
+                <span style={d(0.15)}>I build products</span>
+              </span>
+              <span className="intro-line">
+                <span style={d(0.3)}>
+                  people <Serif>actually</Serif> use.
+                </span>
+              </span>
+            </h1>
 
-        {/* STATS */}
-        <section aria-label="Highlights" className="border-y border-line">
-          <dl className="grid grid-cols-2 gap-x-8 gap-y-10 py-10 md:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label}>
-                <dd className="text-3xl font-semibold tracking-tight tabular-nums">
-                  {stat.value}
-                </dd>
-                <dt className="mt-2 text-sm leading-snug text-muted">
-                  {stat.label}
-                </dt>
-              </div>
-            ))}
-          </dl>
-        </section>
+            <p style={d(0.55)} className="intro-fade mt-8 max-w-2xl text-lg leading-relaxed text-muted">
+              I&apos;m Fanuel Wara, a full-stack developer and founder. I built{" "}
+              <strong className="font-semibold text-ink">FacelessVidz</strong>{" "}
+              to 10,000+ users on my own, launched{" "}
+              <strong className="font-semibold text-ink">SnapBuff</strong> this
+              year, and won{" "}
+              <strong className="font-semibold text-ink">
+                1st place at HackDecouverte
+              </strong>
+              . I study Computer Science at John Abbott College (Dean&apos;s
+              List every semester) and ship the rest of the time.
+            </p>
 
-        {/* EXPERIENCE */}
-        <Section id="experience" title="Experience">
-          <div className="space-y-12">
-            {experiences.map((exp) => (
-              <article
-                key={exp.company + exp.period}
-                className="grid gap-3 sm:grid-cols-[180px_1fr] sm:gap-8"
+            <div style={d(0.7)} className="intro-fade mt-10 flex flex-wrap items-center gap-3">
+              <a
+                href="#work"
+                className="rounded-full bg-ink px-6 py-3 text-sm font-medium text-surface transition-transform hover:-translate-y-0.5"
               >
-                <p className="pt-0.5 font-mono text-xs text-faint">
-                  {exp.period}
-                </p>
-                <div>
-                  <h3 className="font-semibold">{exp.role}</h3>
-                  <p className="mt-0.5 text-sm text-muted">
-                    {exp.company} · {exp.location}
-                  </p>
-                  <ul className="mt-4 list-disc space-y-2 pl-4 text-sm leading-relaxed text-muted marker:text-faint">
-                    {exp.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
-        </Section>
-
-        {/* PROJECTS */}
-        <Section
-          id="projects"
-          title="Selected Work"
-          sub="Some solo, some for clients. All shipped."
-        >
-          <article className="rounded-lg border border-line p-6 sm:p-8">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-lg font-semibold tracking-tight">
-                {featuredProject.title}
-              </h3>
-              <span className="font-mono text-xs text-faint">
-                {featuredProject.year}
+                See my work
+              </a>
+              <a
+                href="mailto:fanuelwara05@gmail.com"
+                className="rounded-full border border-line bg-card px-6 py-3 text-sm font-medium transition-colors hover:border-ink"
+              >
+                Get in touch
+              </a>
+              <span className="ml-2 flex gap-4 text-sm text-muted">
+                <ExternalLink href={GITHUB}>GitHub</ExternalLink>
+                <ExternalLink href="https://www.linkedin.com/in/fwara">
+                  LinkedIn
+                </ExternalLink>
               </span>
             </div>
-            <p className="mt-0.5 text-sm text-muted">{featuredProject.role}</p>
-            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-              {featuredProject.metrics.map((metric) => (
-                <span key={metric} className="text-sm font-medium">
-                  {metric}
-                </span>
-              ))}
-            </div>
-            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
-              {featuredProject.description}
-            </p>
-            <p className="mt-5 font-mono text-xs text-faint">
-              {featuredProject.stack.join(" · ")}
-            </p>
-            <ExternalLink
-              href={featuredProject.link}
-              className="mt-4 inline-block text-sm font-medium"
-            >
-              facelessvidz.com ↗
-            </ExternalLink>
-          </article>
 
-          <div className="mt-5 grid gap-5 md:grid-cols-2">
-            {projects.map((project) => (
-              <article
-                key={project.title}
-                className="flex flex-col rounded-lg border border-line p-6 transition-colors hover:border-faint"
-              >
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="font-semibold">{project.title}</h3>
-                  <span className="shrink-0 font-mono text-xs text-faint">
-                    {project.year}
-                  </span>
+            <dl style={d(0.85)} className="intro-fade mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4">
+              {stats.map((stat) => (
+                <div key={stat.label} className="spot bg-card p-5 sm:p-6">
+                  <dd data-count data-count-delay="900" className="font-serif text-4xl leading-none tabular-nums sm:text-5xl">
+                    {stat.value}
+                  </dd>
+                  <dt className="mt-3 text-sm leading-snug text-muted">
+                    {stat.label}
+                  </dt>
                 </div>
-                <p className="mt-0.5 text-xs text-muted">{project.role}</p>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
-                  {project.description}
-                </p>
-                <p className="mt-4 font-mono text-xs text-faint">
-                  {project.stack.join(" · ")}
-                </p>
-                {project.link && (
-                  <ExternalLink
-                    href={project.link}
-                    className="mt-3 text-sm font-medium"
-                  >
-                    View project ↗
-                  </ExternalLink>
-                )}
-              </article>
-            ))}
+              ))}
+            </dl>
           </div>
-        </Section>
+        </section>
 
-        {/* MORE PROJECTS */}
-        <Section
-          id="more-projects"
-          title="More Projects"
-          sub="Smaller experiments and prototypes. I ship a lot."
-        >
-          <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-            {otherProjects.map((project) => (
-              <div key={project.title}>
-                <ExternalLink
-                  href={project.link}
-                  className="text-sm font-medium text-ink hover:opacity-100"
-                >
-                  {project.title} <span className="text-faint">↗</span>
-                </ExternalLink>
-                <p className="mt-1 text-sm leading-relaxed text-muted">
-                  {project.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Section>
+        <div className="mx-auto max-w-6xl px-6">
+          {/* FLAGSHIP WORK */}
+          <Section
+            id="work"
+            title={
+              <>
+                Three products, <Serif>real users.</Serif>
+              </>
+            }
+            sub="I've shipped 20+ apps. These are the three I'm proudest of, because people actually showed up to use them."
+          >
+            <FlagshipCard project={facelessvidz} big reveal="scale" />
+            <div className="mt-5 grid gap-5 md:grid-cols-2">
+              <FlagshipCard project={snapbuff} reveal="left" />
+              <FlagshipCard project={justcoinflip} reveal="right" />
+            </div>
+          </Section>
 
-        {/* SKILLS */}
-        <Section id="skills" title="Skills">
-          <dl className="divide-y divide-line border-y border-line">
-            {skills.map(({ category, items }) => (
-              <div
-                key={category}
-                className="grid gap-1 py-4 sm:grid-cols-[220px_1fr] sm:gap-8"
+          {/* PITCH VIDEO */}
+          <Section
+            id="pitch"
+            title={
+              <>
+                Watch me walk through <Serif>FacelessVidz.</Serif>
+              </>
+            }
+            sub="A screen-recorded tour of the product: building a video workflow on the canvas, the Claude integration, AI characters, and the voice studio."
+          >
+            <figure data-reveal="scale" className="overflow-hidden rounded-2xl border border-line bg-black">
+              <video
+                className="aspect-video w-full"
+                controls
+                preload="none"
+                playsInline
+                poster={`${BASE}/video/facelessvidz-poster.jpg`}
               >
-                <dt className="text-sm font-medium">{category}</dt>
-                <dd className="text-sm leading-relaxed text-muted">
-                  {items.join(" · ")}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Section>
+                <source
+                  src={`${BASE}/video/facelessvidz-walkthrough.mp4`}
+                  type="video/mp4"
+                />
+                Your browser can&apos;t play this video.{" "}
+                <a href={`${BASE}/video/facelessvidz-walkthrough.mp4`}>
+                  Download it instead.
+                </a>
+              </video>
+            </figure>
+            <p className="mt-3 text-sm text-faint">
+              FacelessVidz walkthrough · 4:40
+            </p>
+          </Section>
 
-        {/* EDUCATION */}
-        <Section id="education" title="Education & Recognition">
-          <div className="space-y-8">
-            {education.map((entry) => (
-              <div
-                key={entry.school}
-                className="grid gap-1 sm:grid-cols-[180px_1fr] sm:gap-8"
-              >
-                <p className="pt-0.5 font-mono text-xs text-faint">
-                  {entry.period}
-                </p>
-                <div>
-                  <h3 className="text-sm font-semibold">{entry.school}</h3>
-                  <p className="mt-0.5 text-sm leading-relaxed text-muted">
-                    {entry.detail}
+          {/* HACKATHONS */}
+          <Section
+            id="hackathons"
+            title={
+              <>
+                Built in a weekend, <Serif>judged first.</Serif>
+              </>
+            }
+          >
+            <article data-reveal="scale" className="spot overflow-hidden rounded-2xl bg-ink p-8 text-surface sm:p-10">
+              <div className="relative grid gap-8 md:grid-cols-[auto_1fr] md:gap-12">
+                <div data-reveal="up" style={d(0.35)}>
+                  <p className="font-serif text-8xl leading-none text-accent sm:text-9xl">
+                    1st
+                  </p>
+                  <p className="mt-2 text-sm opacity-60">
+                    out of 185 participants
                   </p>
                 </div>
+                <div>
+                  <p className="text-sm opacity-60">
+                    HackDecouverte · Concordia University · Nov 2026
+                  </p>
+                  <h3 className="mt-3 text-3xl font-semibold tracking-tight">
+                    HeyJenna
+                  </h3>
+                  <p className="mt-4 max-w-xl leading-relaxed opacity-80">
+                    Students moving into their first apartment usually have no
+                    idea how to furnish it, and no money to get it wrong. With
+                    HeyJenna they upload their floor plan and get back a 3D
+                    model of the place, furnished, with the price of every
+                    piece picked to fit their budget.
+                  </p>
+                  <div className="mt-6 flex flex-wrap items-center gap-3 text-sm">
+                    <span className="rounded-full bg-accent px-3 py-1 font-medium text-accent-ink">
+                      Prize: a new iPad
+                    </span>
+                    <a
+                      href="https://www.instagram.com/p/DgGJDJbFHUj/?img_index=1"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-full border border-surface/25 px-3 py-1 transition-colors hover:border-surface"
+                    >
+                      Featured on John Abbott&apos;s Instagram ↗
+                    </a>
+                  </div>
+                </div>
               </div>
-            ))}
-          </div>
+            </article>
 
-          <h3 className="mt-12 text-sm font-semibold uppercase tracking-wide text-faint">
-            Hackathons
-          </h3>
-          <div className="mt-4 grid gap-1 sm:grid-cols-[180px_1fr] sm:gap-8">
-            <p className="pt-0.5 font-mono text-xs text-faint">Jan 2026</p>
-            <div>
-              <h3 className="text-sm font-semibold">
-                ConUHacks X · Concordia University
-              </h3>
-              <p className="mt-0.5 text-sm leading-relaxed text-muted">
-                An AI coding-education app for the problem of learning to code
-                when AI does the work for you. GitHub integration tracked what
-                learners actually wrote, and the AI coached fundamentals instead
-                of handing over answers. Designed, built, and shipped in 24
-                hours.
-              </p>
+            <div className="mt-8 space-y-6">
+              {otherHackathons.map((hack) => (
+                <div
+                  key={hack.event}
+                  data-reveal="up"
+                  className="grid gap-2 border-t border-line pt-6 sm:grid-cols-[180px_1fr] sm:gap-8"
+                >
+                  <p className="text-sm text-faint">{hack.date}</p>
+                  <div>
+                    <h3 className="font-semibold">{hack.event}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">
+                      {hack.detail}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
-          </div>
-        </Section>
+          </Section>
+
+          {/* EXPERIENCE */}
+          <Section
+            id="experience"
+            title={
+              <>
+                Where I&apos;ve <Serif>shipped.</Serif>
+              </>
+            }
+          >
+            <ol data-progress className="relative border-l border-line">
+              <span
+                aria-hidden
+                className="timeline-fill absolute -left-px top-0 h-full w-px bg-accent"
+              />
+              {experiences.map((exp) => (
+                <li
+                  key={exp.company + exp.period}
+                  data-reveal="up"
+                  className="relative pb-12 pl-8 last:pb-0 sm:pl-10"
+                >
+                  <span
+                    aria-hidden
+                    className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-surface bg-accent"
+                  />
+                  <p className="text-sm text-faint">
+                    {exp.period} · {exp.location}
+                  </p>
+                  <h3 className="mt-1.5 text-lg font-semibold">
+                    {exp.role}{" "}
+                    <span className="font-normal text-muted">at {exp.company}</span>
+                  </h3>
+                  <ul className="mt-3 max-w-3xl space-y-2 text-[15px] leading-relaxed text-muted">
+                    {exp.bullets.map((bullet) => (
+                      <li key={bullet} className="flex gap-3">
+                        <span aria-hidden className="mt-2.5 h-px w-3 shrink-0 bg-faint" />
+                        {bullet}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          </Section>
+
+          {/* MORE WORK */}
+          <Section
+            id="more-work"
+            title={
+              <>
+                Client builds and <Serif>side projects.</Serif>
+              </>
+            }
+          >
+            <div className="grid gap-5 md:grid-cols-2">
+              {moreWork.map((project, i) => (
+                <article
+                  key={project.title}
+                  data-reveal={i % 2 === 0 ? "left" : "right"}
+                  style={d(Math.floor(i / 2) * 0.08)}
+                  className="spot flex flex-col rounded-2xl border border-line bg-card p-6"
+                >
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="font-semibold">{project.title}</h3>
+                    <span className="text-sm text-faint">{project.year}</span>
+                  </div>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
+                    {project.description}
+                  </p>
+                  <p className="mt-4 text-sm text-faint">{project.stack}</p>
+                  {(project.link || project.repo) && (
+                    <div className="mt-4 flex gap-5 text-sm font-medium">
+                      {project.link && (
+                        <ExternalLink href={project.link}>Live site ↗</ExternalLink>
+                      )}
+                      {project.repo && (
+                        <ExternalLink href={project.repo}>Source code ↗</ExternalLink>
+                      )}
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+
+            <h3 className="mt-14 text-lg font-semibold">
+              Smaller experiments
+            </h3>
+            <ul className="mt-4 grid border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+              {otherProjects.map((project, i) => (
+                <li
+                  key={project.title}
+                  data-reveal="up"
+                  style={d(i * 0.05)}
+                  className="border-b border-line py-4 sm:pr-6">
+                  <ExternalLink href={project.link} className="text-sm font-medium">
+                    {project.title} ↗
+                  </ExternalLink>
+                  <p className="mt-1 text-sm text-muted">{project.description}</p>
+                </li>
+              ))}
+            </ul>
+          </Section>
+
+          {/* PUBLIC CODE */}
+          <Section
+            id="code"
+            title={
+              <>
+                Read the <Serif>code.</Serif>
+              </>
+            }
+            sub="My startup and client work is closed-source. These repositories are public, each with a README on what the project does, who it's for, and why I built it."
+          >
+            <ul className="grid gap-5 md:grid-cols-2">
+              {repos.map((repo, i) => (
+                <li key={repo.name} data-reveal="up" style={d(i * 0.08)}>
+                  <a
+                    href={`${GITHUB}/${repo.name}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="spot group flex h-full flex-col rounded-2xl border border-line bg-card p-6"
+                  >
+                    <p className="text-sm">
+                      <span className="text-faint">fwara07/</span>
+                      <span className="font-semibold">{repo.name}</span>
+                    </p>
+                    <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
+                      {repo.blurb}
+                    </p>
+                    <p className="mt-4 flex items-center justify-between text-sm text-faint">
+                      <span>{repo.detail}</span>
+                      <span className="text-accent transition-transform group-hover:translate-x-1">
+                        →
+                      </span>
+                    </p>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <ExternalLink
+              href={`${GITHUB}?tab=repositories`}
+              className="mt-6 inline-block text-sm font-medium"
+            >
+              All repositories on GitHub ↗
+            </ExternalLink>
+          </Section>
+
+          {/* ABOUT: skills, education, beyond code */}
+          <Section
+            id="about"
+            title={
+              <>
+                Skills, school, and <Serif>everything else.</Serif>
+              </>
+            }
+          >
+            <div className="grid gap-14 lg:grid-cols-2">
+              <div>
+                <h3 className="text-lg font-semibold">
+                  Skills
+                </h3>
+                <dl className="mt-4 divide-y divide-line border-y border-line">
+                  {skills.map(({ category, items }, i) => (
+                    <div
+                      key={category}
+                      data-reveal="up"
+                      style={d(i * 0.04)}
+                      className="grid gap-2 py-3.5 sm:grid-cols-[130px_1fr]">
+                      <dt className="text-sm font-medium">{category}</dt>
+                      <dd>
+                        <Chips items={items} />
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-semibold">
+                  Education
+                </h3>
+                <ol className="mt-4 space-y-6 border-t border-line pt-5">
+                  {education.map((entry, i) => (
+                    <li key={entry.school} data-reveal="up" style={d(i * 0.08)}>
+                      <p className="text-sm text-faint">{entry.period}</p>
+                      <h4 className="mt-1 font-semibold">{entry.school}</h4>
+                      <p className="mt-0.5 text-sm leading-relaxed text-muted">
+                        {entry.detail}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+
+            <h3 className="mt-16 text-lg font-semibold">
+              Beyond code
+            </h3>
+            <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {beyondCode.map((item, i) => (
+                <div
+                  key={item.kind + item.title}
+                  data-reveal="up"
+                  style={d(i * 0.1)}
+                  className="spot rounded-2xl border border-line bg-card p-6"
+                >
+                  <p className="text-sm font-medium text-accent">
+                    {item.kind}
+                  </p>
+                  <h4 className="mt-2 font-semibold">{item.title}</h4>
+                  <p className="mt-0.5 text-sm text-faint">{item.when}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.detail}</p>
+                </div>
+              ))}
+            </div>
+          </Section>
+        </div>
 
         {/* CONTACT */}
-        <Section
-          id="contact"
-          title="Get in touch"
-          sub="I'm after full-time roles, internships, and co-ops for Summer 2026. If you want someone who has already taken a product from zero to paying users, let's talk."
-        >
-          <div className="flex flex-wrap items-center gap-4">
-            <a
-              href="mailto:fanuelwara05@gmail.com"
-              className="rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-surface transition-opacity hover:opacity-80"
-            >
-              fanuelwara05@gmail.com
-            </a>
-            <ExternalLink
-              href="https://www.linkedin.com/in/fwara"
-              className="text-sm font-medium"
-            >
-              LinkedIn ↗
-            </ExternalLink>
-            <ExternalLink
-              href="https://github.com/fwara07"
-              className="text-sm font-medium"
-            >
-              GitHub ↗
-            </ExternalLink>
+        <section id="contact" className="spot scroll-mt-20 bg-ink text-surface">
+          <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+            <h2 data-reveal="up" className="max-w-3xl text-5xl font-semibold leading-[1] tracking-tight sm:text-6xl">
+              Let&apos;s build <Serif>something.</Serif>
+            </h2>
+            <p data-reveal="up" style={d(0.1)} className="mt-6 max-w-xl text-lg leading-relaxed opacity-70">
+              I&apos;m looking for internships, co-ops, and full-time roles. If
+              you want someone who has already taken products from zero to
+              paying users, I&apos;d love to talk.
+            </p>
+            <div data-reveal="up" style={d(0.2)} className="mt-10 flex flex-wrap items-center gap-4">
+              <a
+                href="mailto:fanuelwara05@gmail.com"
+                className="rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-ink transition-transform hover:-translate-y-0.5"
+              >
+                fanuelwara05@gmail.com
+              </a>
+              <a
+                href="https://www.linkedin.com/in/fwara"
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-surface/25 px-6 py-3 text-sm font-medium transition-colors hover:border-surface"
+              >
+                LinkedIn ↗
+              </a>
+              <a
+                href={GITHUB}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-surface/25 px-6 py-3 text-sm font-medium transition-colors hover:border-surface"
+              >
+                GitHub ↗
+              </a>
+            </div>
           </div>
-        </Section>
+        </section>
       </main>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-8">
-          <p className="text-sm text-muted">© 2026 Fanuel Wara</p>
-          <p className="font-mono text-xs text-faint">
+      <footer className="bg-ink text-surface">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-surface/10 px-6 py-8 text-sm opacity-60">
+          <p>© 2026 Fanuel Wara</p>
+          <p className="text-sm">
             Montreal, QC · English (native) · French (fluent)
           </p>
         </div>
